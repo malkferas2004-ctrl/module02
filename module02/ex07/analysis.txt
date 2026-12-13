@@ -1,0 +1,69 @@
+CLEANING DONE
+- Duplicates removed: 7 (68 rows -> 61 rows). Ids removed: 1062, 1063, 1064, 1065, 1066, 1067, 1068.
+  Each one was checked against its twin before deletion: same client name, planet, date of last order,
+  amount, status and contact. Rule: the record with the lowest id is kept.
+    1062 = 1040 Lights Celestial | 1063 = 1028 Bazaar Comet | 1064 = 1056 Boutique Stellar
+    1065 = 1045 Lights Arcturus  | 1066 = 1016 Gallery Sirius | 1067 = 1008 Lights Orion
+    1068 = 1039 Workshop Vega
+  Their revenue would have been counted twice: EUR 201,999.98 of fake revenue in total.
+- NOT a duplicate, both kept: 1001 and 1061 "House Stellar". Same name, but different planet (Betelgeuse V
+  vs Han Wavel), different date, different amount (7061.63 vs 7420.00) and different email. Two real clients.
+- Contact filled in from a removed duplicate: 1039 Workshop Vega (workshop.vega@mail.gal, taken from 1068).
+- Dates: 4 formats found, all converted to YYYY-MM-DD (54 of 68 rows changed, the 14 ISO dates were already fine):
+  21 as DD.MM.YY (two-digit year read as 74YY, e.g. 12.10.17 -> 7417-10-12), 17 as DD/MM/YYYY,
+  16 as "Month DD, YYYY".
+  Assumption: day comes first (DD/MM), never month first. Checked: no slash or dot date has a second
+  part above 12 while 21 of them have a first part above 12, and the duplicate pair 04/01/7418 = 7418-01-04
+  confirms it.
+- Amounts: 41 of 68 rows were not clean numbers. 33 rewritten as plain numbers with 2 decimals (spaces as
+  thousands separator removed, "EUR" and the euro sign removed, decimal comma turned into a point, e.g.
+  "52 794,26 EUR" -> 52794.26). 8 were blank.
+- Blank amounts set to 0.00: ids 1002, 1003, 1013, 1014, 1017, 1022, 1023, 1054. Assumption: their last order
+  is before 7418 (7416 or 7417) so they had no revenue last year. This matches the 4 clients whose amount
+  was already written as 0 (1007, 1020, 1031, 1053), all with a last order before 7418.
+- Status: 6 spellings in mixed case reduced to active / inactive. active, actif, yes -> active.
+  inactive, inactif, no -> inactive. 51 of 68 rows changed ("yes" 12 rows, "no" 2 rows). Statuses were only
+  harmonised, not corrected (see recommendation 2).
+- Planets: 52 of 68 rows changed. Six planets remain: Betelgeuse V (from "Betelgeuse 5", "BETELGEUSE V",
+  accented spelling), Ursa Minor Beta (from "UMB", "Ursa Minor" + beta sign, lower case), Santraginus V
+  (from "Santraginus 5", lower case), Han Wavel (from "Han-Wavel", lower case), Magrathea (accent and upper
+  case), Vogsphere (accent and lower case).
+- Client names: 13 rows had extra spaces and/or ALL CAPS ("LIGHTS ORION", " Boutique Stellar "). Trimmed and
+  put in Title Case ("of" and "the" kept in lower case).
+- Contacts: left as written (only spaces trimmed). 9 clients have no email: 1002, 1022, 1033, 1034, 1041,
+  1042, 1050, 1052, 1055.
+- Result: same 7 columns, sorted by id, UTF-8, one row per client. Revenue total of the cleaned file:
+  EUR 1,059,764.79.
+
+ACTIVE CLIENTS TO FOLLOW UP
+(status active, no order since 7418-01-01. All ten last ordered between 7416-06 and 7417-11.)
+| id | Client | Planet |
+|----|--------|--------|
+| 1002 | Space Zenith | Betelgeuse V |
+| 1003 | Studio Zenith | Betelgeuse V |
+| 1007 | Gallery Arcturus | Betelgeuse V |
+| 1013 | Studio Celestial | Betelgeuse V |
+| 1017 | Decor Nebula | Ursa Minor Beta |
+| 1020 | Studio Quasar | Ursa Minor Beta |
+| 1022 | Space Comet | Ursa Minor Beta |
+| 1023 | Counter Zenith | Ursa Minor Beta |
+| 1053 | Workshop Eclipse | Han Wavel |
+| 1054 | Boutique of the North | Han Wavel |
+
+RECOMMENDATIONS FOR MAREK
+1. Protect the top accounts during the move, and fix their contact details first. 20 of the 61 clients
+   bring 81% of last year's revenue; the top 5 alone bring 37.1% and the top 10 59.1% (see chart 3). Call or
+   visit these 20 yourself before and during the move. Four of the top 10 have no email on file: 1042 Decor
+   Arcturus (the #1 client), 1050 Boutique Comet, 1033 Decor Orion and 1041 Gallery Celestial. Get a contact
+   for them before the move is announced. Note also that Santraginus V and Vogsphere together make 46.3% of
+   revenue with only 15 clients.
+2. Check the "inactive" clients who still ordered last year. 10 clients are marked inactive but placed an
+   order in 7418: EUR 146,923.53, 13.9% of revenue. Either the status is out of date or good clients are
+   quietly leaving. Start with 1033 Decor Orion (Magrathea, EUR 46,638.44, the #8 client and 44% of all
+   Magrathea revenue, on the planet of the new headquarters) and 1052 Bazaar Pulsar (EUR 26,815.06, last order
+   October 7418). These are easier to win back than any new prospect. Then correct the status so the file can
+   be trusted.
+3. Use the move as a reason to contact the 10 active clients who have not ordered since 7417. They
+   brought EUR 0 last year: 4 on Betelgeuse V, 4 on Ursa Minor Beta, 2 on Han Wavel. A "we have moved, come
+   and see the new showroom" message is a natural, low-cost way to reach them. Two have no email (1002, 1022).
+   Give a deadline: if there is no reply, mark them inactive, so that "active" really means active.
